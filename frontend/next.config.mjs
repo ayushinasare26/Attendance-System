@@ -3,6 +3,9 @@
 const nextConfig = {
   reactStrictMode: true,
   skipTrailingSlashRedirect: true,
+  experimental: {
+    agentUpgrade: 'security',
+  },
 
   async rewrites() {
     const flaskBackendUrl =

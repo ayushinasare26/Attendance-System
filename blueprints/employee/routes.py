@@ -816,6 +816,7 @@ def _process_manual_attendance(event_type="check_in"):
     )
     
     # 8. Synchronize attendance with Google Sheets
+    sheets_synced = False
     try:
         sheets_data = {
             "id": str(emp["employee_code"] or emp["id"]),
@@ -858,7 +859,8 @@ def _process_manual_attendance(event_type="check_in"):
         "accuracy_meters": acc_val,
         "within_geofence": within_geofence,
         "hours_worked": hours_worked,
-        "overtime_hours": overtime_hours
+        "overtime_hours": overtime_hours,
+        "google_sheets_synced": sheets_synced
     }), 200
 
 def _process_attendance_event(event_type="check_in"):

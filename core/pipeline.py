@@ -521,7 +521,7 @@ def run_attendance_pipeline(
 
     employee_code = (
         employee_row["employee_code"]
-        if employee_row
+        if employee_row and employee_row["employee_code"]
         else str(student_id)
     )
     try:
@@ -616,6 +616,7 @@ def run_attendance_pipeline(
         conn.close()
         
     # ---------------- GOOGLE SHEETS SYNC ----------------
+    sheets_synced = False
     try:
         from adapters.google_sheets import send_to_google_sheets
 
@@ -684,5 +685,6 @@ def run_attendance_pipeline(
         "timestamp": iso_timestamp,
         "timestamp_display": timestamp_display,
         "photo_url": f"/{photo_rel_path}" if photo_rel_path else None,
+        "google_sheets_synced": sheets_synced,
         "stages": stages_log
     }

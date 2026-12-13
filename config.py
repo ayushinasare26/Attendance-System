@@ -155,8 +155,13 @@ class Config:
     ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin123")
     
     # Google Sheets Integration
-    GOOGLE_SHEETS_SCRIPT_URL = os.environ.get(
-        "GOOGLE_SHEETS_SCRIPT_URL", ""
+    DEFAULT_GOOGLE_SHEETS_SCRIPT_URL = (
+        "https://script.google.com/macros/s/"
+        "AKfycbxcrpV5qQVkMfd84lzk7iDuiIljdeYnc7aHzDLw_p_xxCDxPb5KP1-iEBa7HIPYK3RU/exec"
+    )
+    GOOGLE_SHEETS_SCRIPT_URL = (
+        os.environ.get("GOOGLE_SHEETS_SCRIPT_URL", "").strip()
+        or DEFAULT_GOOGLE_SHEETS_SCRIPT_URL
     )
 
 for folder in [Config.DATASET_DIR, Config.EMBEDDINGS_DIR, Config.ATTENDANCE_PHOTOS_DIR]:

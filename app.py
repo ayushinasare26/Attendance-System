@@ -85,6 +85,7 @@ def api_health():
         "db_path": Config.DB_PATH,
         "db_exists": os.path.exists(Config.DB_PATH),
         "face_recognition_available": FACE_RECOGNITION_AVAILABLE,
+        "google_sheets_configured": bool(Config.GOOGLE_SHEETS_SCRIPT_URL),
         "startup_warning": STARTUP_WARNING,
     }
 

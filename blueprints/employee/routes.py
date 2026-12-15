@@ -39,7 +39,6 @@ def login():
     """
     Employee Portal Login:
     Accepts Employee Code, ID, or Email with password.
-    Includes quick demo employee shortcuts for testing.
     """
     if session.get("role") in ("employee", "user", "manager") and (session.get("employee_id") or session.get("student_id")):
         return redirect(url_for("employee.check_in_out"))
@@ -49,12 +48,8 @@ def login():
         data = (request.get_json(silent=True) or {}) if request.is_json else (request.form or {})
         identifier = str(data.get("identifier") or "").strip()
         password = str(data.get("password") or "").strip()
-        demo_id = data.get("demo_employee_id") or data.get("demo_student_id")
 
-        if demo_id:
-            user = authenticate_employee(demo_id, is_demo=True)
-        else:
-            user = authenticate_employee(identifier, password)
+        user = authenticate_employee(identifier, password)
 
         if user:
             session.clear()
@@ -80,22 +75,7 @@ def login():
         else:
             error = "Invalid credentials. Please verify your Employee Code/Email and password."
 
-    # Fetch 4 demo employees for 1-click evaluation
-    conn = get_db_connection()
-    c = conn.cursor()
-    c.execute("""
-        SELECT e.id, e.name, e.employee_code, d.name AS department_name, s.name AS site_name, sh.name AS shift_name
-        FROM employees e
-        LEFT JOIN departments d ON e.department_id = d.id
-        LEFT JOIN sites s ON e.site_id = s.id
-        LEFT JOIN shifts sh ON e.shift_id = sh.id
-        WHERE e.active = 1
-        ORDER BY e.id LIMIT 4
-    """)
-    demo_employees = c.fetchall()
-    conn.close()
-
-    return render_template("employee/login.html", error=error, demo_employees=demo_employees)
+    return render_template("employee/login.html", error=error)
 
 @employee_bp.route("/logout")
 def logout():

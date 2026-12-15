@@ -29,21 +29,6 @@ export default function AdminLoginPage() {
     }
   };
 
-  const handleDemoAdminLogin = async () => {
-    setError(null);
-    setLoading(true);
-    try {
-      const res = await loginAdmin({ demo_admin: 'true' });
-      if (res?.error) {
-        setError(res.error);
-      }
-    } catch (err) {
-      setError(err?.message || 'Demo admin login failed.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <div
       style={{
@@ -142,7 +127,7 @@ export default function AdminLoginPage() {
                 type="text"
                 name="username"
                 className="form-control form-control-admin"
-                placeholder="admin"
+                placeholder="Enter username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 required
@@ -173,19 +158,6 @@ export default function AdminLoginPage() {
             <i className="bi bi-lock-fill me-1"></i> {loading ? 'Authenticating...' : 'Authenticate & Enter'}
           </button>
         </form>
-
-        {/* Quick Demo Shortcut */}
-        <div className="mt-2">
-          <button
-            type="button"
-            onClick={handleDemoAdminLogin}
-            disabled={loading}
-            className="btn btn-sm btn-outline-light w-100 rounded-pill py-2 opacity-75 hover-opacity-100"
-            style={{ borderStyle: 'dashed', fontSize: '0.8rem' }}
-          >
-            <i className="bi bi-lightning-charge-fill text-warning me-1"></i> Quick Demo Admin Login (admin / admin123)
-          </button>
-        </div>
 
         <div className="text-center mt-4 pt-3 border-top border-secondary border-opacity-25">
           <span className="text-muted small">Not an administrator?</span>

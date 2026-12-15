@@ -9,9 +9,8 @@ import api from '@/lib/api';
 export default function EmployeeLoginPage() {
   const router = useRouter();
   const { loginEmployee } = useAuth();
-  const [identifier, setIdentifier] = useState('29');
-  const [password, setPassword] = useState('employee123');
-  const [demoEmployees, setDemoEmployees] = useState([]);
+  const [identifier, setIdentifier] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -24,9 +23,6 @@ export default function EmployeeLoginPage() {
         if (res?.redirect) {
           router.push(res.redirect);
           return;
-        }
-        if (res?.demo_employees) {
-          setDemoEmployees(res.demo_employees);
         }
         if (res?.error) {
           setError(res.error);
@@ -52,21 +48,6 @@ export default function EmployeeLoginPage() {
       }
     } catch (err) {
       setError(err?.message || 'Login failed. Please verify credentials.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleDemoLogin = async (demoEmployeeId) => {
-    setError(null);
-    setLoading(true);
-    try {
-      const res = await loginEmployee({ demo_employee_id: demoEmployeeId });
-      if (res?.error) {
-        setError(res.error);
-      }
-    } catch (err) {
-      setError(err?.message || 'Demo login failed.');
     } finally {
       setLoading(false);
     }
@@ -134,7 +115,7 @@ export default function EmployeeLoginPage() {
                 type="text"
                 name="identifier"
                 className="form-control border-start-0 ps-0"
-                placeholder="e.g. EMP-0029 or 29"
+                placeholder="Employee Code, ID, or Email"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
                 required
@@ -169,39 +150,6 @@ export default function EmployeeLoginPage() {
             {loading ? 'Signing In...' : 'Sign In to Employee Portal'}
           </button>
         </form>
-
-        {/* Demo Workforce Profiles */}
-        {demoEmployees && demoEmployees.length > 0 && (
-          <div className="my-3">
-            <div
-              className="text-muted text-uppercase fw-bold text-center mb-2"
-              style={{ fontSize: '0.68rem', letterSpacing: '0.05em' }}
-            >
-              Or Quick Sign-In As Enrolled Employee:
-            </div>
-            <div className="d-flex flex-wrap gap-2 justify-content-center">
-              {demoEmployees.map((de) => (
-                <button
-                  key={de.id}
-                  type="button"
-                  onClick={() => handleDemoLogin(de.id)}
-                  disabled={loading}
-                  className="btn btn-sm rounded-pill px-3 py-1.5"
-                  style={{
-                    fontSize: '0.76rem',
-                    background: '#f8fafc',
-                    borderColor: '#e2e8f0',
-                    color: '#334155',
-                  }}
-                  title={`${de.department_name} • ${de.site_name}`}
-                >
-                  <i className="bi bi-person-check me-1 text-primary"></i>
-                  {de.name} ({de.employee_code})
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
 
         <div className="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
           <Link href="/manager/dashboard" className="text-decoration-none small text-muted d-flex align-items-center gap-1">
